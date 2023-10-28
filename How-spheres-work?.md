@@ -8,11 +8,20 @@ The most important piece of knowledge about OpenSMCE is about how spheres are or
 - **Sphere Groups** - These are groups of spheres which move together and cannot be split by themselves. You can split a Sphere Group into two by destroying one or more balls in the middle - then, the both halves become their own sphere groups. They can of course merge, too! Each Sphere Group contains one or more...
 - **Spheres** - These are fundamental for the game and the easiest to visualize. They're just... spheres, that's all there is to it. However, they can have some interesting properties we'll look into later.
 
+We also need to talk about ordering, because it's wacky. [todo]
+
 You of course look for a clear picture, aren't you? We've got you covered:
 [missing image]
 
+## Vise
+**Vises** (sometimes called **Scarabs**) are special spheres which appear at the end of each Sphere Chain. They are pushing spheres to the deadly end of the path (in Luxor, that's a pyramid). Or are they? They are in fact not! In OpenSMCE, it's not the presence of a vise that determines whether the spheres can move on their own - it's hardcoded to be the *last* Sphere Group of a Sphere Chain.
+
+Vises don't match with any other spheres and are destroyed when all other spheres in its Chain are destroyed, or when two Sphere Chains merge.
+
 ## Magnetization
 Another mysterious word. What does it mean? Well, in Luxor, as well as many other similar games, if there are two sphere groups which have spheres of matching color towards each other's end, one of them will start rolling back and eventually collide. That's how chain reactions (or, if you prefer Zuma vocabulary - combos) work!
+
+The Vise can pull Sphere Groups towards itself if it's alone, too.
 
 The force which pulls a sphere group back because of these sphere colors is hereby called *magnetization*. [There is a function specifically for that, in the code!](https://github.com/jakubg1/OpenSMCE/blob/04d73353ad5bae3ef2db8c8d4a983394dbfad6be/src/SphereGroup.lua#L754)
 

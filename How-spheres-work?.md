@@ -11,7 +11,9 @@ The most important piece of knowledge about OpenSMCE is about how spheres are or
 We also need to talk about ordering, because it's wacky. [todo]
 
 You of course look for a clear picture, aren't you? We've got you covered:
-[missing image]
+![obraz](https://github.com/jakubg1/OpenSMCE/assets/24206305/665b120e-1abd-4490-a703-5aa58067138a)
+
+**Sphere Chains** are highlighted in **green**, **Sphere Groups** are **yellow**.
 
 ## Vise
 **Vises** (sometimes called **Scarabs**) are special spheres which appear at the end of each Sphere Chain. They are pushing spheres to the deadly end of the path (in Luxor, that's a pyramid). Or are they? They are in fact not! In OpenSMCE, it's not the presence of a vise that determines whether the spheres can move on their own - it's hardcoded to be the *last* Sphere Group of a Sphere Chain.

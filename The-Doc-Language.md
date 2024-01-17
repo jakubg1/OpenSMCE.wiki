@@ -26,13 +26,78 @@ Let's now look at the syntax of the files. It's really simple, kind of like Pyth
 - Numbers (and integers) can also have only selected ranges allowed, by specifying them in square brackets, e.g. `[>0]`, `[<=4]` or `[>=-1,<=1]`.
 - At last, we provide a description to an element by separating it with a space, dash and another space (` - `).
 - For example, this line:
-
-  `- spawnDelay* (number) [>=0] - Time between the consecutive particle spawns, in seconds.`
-
+  ```
+  - spawnDelay* (number) [>=0] - Time between the consecutive particle spawns, in seconds.
+  ```
   defines an optional field called `spawnDelay`, which can be any non-negative number and is described as "Time between the consecutive particle spawns, in seconds.". You can use Markdown in the descriptions, by the way!
 
 ## Complex structures
 Not every schema is that simple, so in this section, we will introduce some more interesting structures.
 
 ### Enums
+Enums are numbers/strings which have only a few particular values allowed, and each of the values has a meaning.
+To specify an enum, define a number, integer or a string and then define all of the available values as its children, such as:
+  ```
+  - exampleEnum (string) - Decides how stuff happens.
+    - "none" - It doesn't happen at all.
+    - "fixed" - It happens at fixed intervals.
+    - "random" - It happens at random intervals.
+  ```
+
 ### Type-variant objects
+Imagine you have a JSON object, fields of which are dependant on the type, for example:
+  ```json
+  {
+    "type": "none"
+  }
+  ```
+  ```json
+  {
+    "type": "fixed",
+    "interval": 10
+  }
+  ```
+  ```json
+  {
+    "type": "random",
+    "intervalMin": 5,
+    "intervalMax": 15
+  }
+  ```
+You don't want `intervalMin` and `intervalMax` fields when the type is `"fixed"` or `"none"`, or `interval` when the type is `"random"`.
+This is where type-variant objects come in - they allow to define the list of fields depending on another field.
+To create it, specify an object with the following clause:
+  ```
+  {type: Type description}
+  ```
+You can specify any name for your key variable, but `type` usually fits the situation most.
+Then, specify the allowed values for it, similarly to enums. Each of the allowed values can have their own children, which will be the additional fields depending on whether the key variable is equal to that value.
+
+Full example of the above structure:
+  ```
+  - (object) {type: The interval type.} - Decides how stuff happens.
+    - "none" - It doesn't happen at all.
+    - "fixed" - It happens at fixed intervals.
+      - interval (number) [>0] - Every how much time stuff happens.
+    - "random" - It happens at random intervals.
+      - intervalMin (number) [>0] - Every at least how much time stuff happens.
+      - intervalMax (number) [>0] - Every at most how much time stuff happens.
+  ```
+
+### Objects with names matching a Regex pattern (or any name)
+There are rare cases where you want to allow any name for keys, or only allow particular names, for example when specifying data for particular spheres elsewhere, where you want to only ever allow positive and negative integers.
+
+To specify a regex pattern, you need to create an object and use the
+  ```
+  <<regex_expr>>
+  ```
+in your object definition.
+If you do that, you can only specify one child which applies for all values in that object. You cannot force other definitions for particular values.
+
+An example of an object which allows any name for it:
+  ```
+  - stuff (object) <<^.*$>> - A container for things, keyed by name.
+    - (object) - A single thing.
+      - a (number) - The first number of that thing.
+      - b (number) - The second number of that thing.
+  ```

@@ -20,6 +20,7 @@ Let's now look at the syntax of the files. It's really simple, kind of like Pyth
   - For the type we can use:
     - a basic JSON type (`number`, `integer`, `string`, `boolean`, `array` or `object`),
     - an object type/reference used by OpenSMCE (such as `Vector2`, `Sprite`, `SoundEvent` or `CollectibleGenerator`),
+    - an expression form by applying a `%` prefix (`%number`, `%integer`, `%string`, `%boolean` or `%Vector2`) [upcoming],
     - a reference to another file by applying a `$` prefix (e.g. `$level_set_entry`),
     - or a reference to itself (`#`).
   - We can also assign a few valid types for a field by separating them with the pipe (`|`) character, e.g. `Color|ColorPalette`.

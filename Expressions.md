@@ -67,5 +67,56 @@ You can also use the following functions:
 - `get(name, def)` - returns a value of a particular Expression Variable. If that variable doesn't exist, returns `def` instead.
   - **This syntax:** `"$expr{getd(\"testval\", 0)}"` **is discouraged! Use the following syntax instead:** `"$expr{[testval|0]}"`.
 
+## Contexts
+**Here be dragons! This part is NOT implemented in the engine and is just a dream for now. Things may heavily change later!**
+
+For high flexibility, Expressions can use parameters specific to what's currently going on in the game. However, a certain variable will sometimes not make sense (like match-related values in bonus scarab parameters).
+As such, some variables are only available in some cases. To help with what's available in each case, the variables are grouped in what's called **Expression Contexts**. In some cases, an expression will have a well defined list of parameters, but in other cases (like sound events) the context will depend on where the sound event is used.
+
+If you're not sure whether a variable can exist at all times, it may be worth it to prepend a default value by using the `[name|defaultValue]` syntax.
+
+To access a variable from an expression context, for the variable name, use the `context.variable` notation.
+
+Examples of expression contexts are listed below:
+
+### Session
+
+The Session context is available for all Expressions.
+
+|Variable                   |Type      |Description                                                                            |
+|---------------------------|----------|---------------------------------------------------------------------------------------|
+|`session.score`            |number    |The current player's score. 0 if the player's session doesn't exist.                   |
+|`session.lives`            |number    |The current player's life count, or -1 if the life system doesn't have such.           |
+|`session.coins`            |number    |The current player's coin count, or -1 if the life system doesn't have such.           |
+
+### Match
+
+The Match context is available in Score Events, Sound Events and Collectible Generators associated with the Sphere Effect's config of which the spheres are being destroyed.
+
+Reminder: regular matches *also utilize sphere effects*.
+
+|Variable                   |Type      |Description                                                                            |
+|---------------------------|----------|---------------------------------------------------------------------------------------|
+|`match.color`              |number    |The color of the sphere that has caused this match.                                    |
+|`match.count`              |number    |How many spheres are being destroyed at once with this match.                          |
+|`match.cascadeLevel`       |number    |The cascade (Luxor's "Chain", Zuma's "Combo") level that is applied to this match.     |
+|`match.streakLevel`        |number    |The amount of consecutive matches successfully performed prior to the match.           |
+|`match.gapCount`           |number    |The number of gaps traversed by the sphere that has caused the match.                  |
+|`match.smallestGapSize`    |number    |The size of the smallest gap traversed by the sphere that has caused the match.        |
+
+### Sphere
+
+The Sphere context is available in Score Events, Sound Events and Collectible Generators associated with:
+- The sphere being destroyed (`destroyParticle` and `destroyCollectible` fields in Sphere data),
+- ???
+
+### Spheres
+
+The Spheres context is available in Score Events associated with spheres:
+- being destroyed by Sphere Selectors (lightning, fireball, color bomb),
+- being destroyed by special sphere hit behaviors (daggers),
+- being destroyed by Path Entities (scorpion, pyramid blocker, black hole, etc.).
+
+**Note: Sphere Selectors's sphere destruction causes to both trigger the Spheres context once, and a multitude of Sphere contexts - one for each sphere. Choose which one you want to use - you probably don't want both.**
 
 ... To be continued ...

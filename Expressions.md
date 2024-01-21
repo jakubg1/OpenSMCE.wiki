@@ -95,14 +95,15 @@ The Match context is available in Score Events, Sound Events and Collectible Gen
 
 Reminder: regular matches *also utilize sphere effects*.
 
-|Variable                   |Type      |Description                                                                            |
-|---------------------------|----------|---------------------------------------------------------------------------------------|
-|`match.color`              |number    |The color of the sphere that has caused this match.                                    |
-|`match.count`              |number    |How many spheres are being destroyed at once with this match.                          |
-|`match.cascadeLevel`       |number    |The cascade (Luxor's "Chain", Zuma's "Combo") level that is applied to this match.     |
-|`match.streakLevel`        |number    |The amount of consecutive matches successfully performed prior to the match.           |
-|`match.gapCount`           |number    |The number of gaps traversed by the sphere that has caused the match.                  |
-|`match.smallestGapSize`    |number    |The size of the smallest gap traversed by the sphere that has caused the match.        |
+|Variable                   |Type      |Description                                                                                                     |
+|---------------------------|----------|----------------------------------------------------------------------------------------------------------------|
+|`match.color`              |number    |The color of the sphere that has caused this match.                                                             |
+|`match.font`               |string    |The match font of the sphere that has caused this match, defined in the `matchFont` field of that sphere config.|
+|`match.count`              |number    |How many spheres are being destroyed at once with this match.                                                   |
+|`match.cascadeLevel`       |number    |The cascade (Luxor's "Chain", Zuma's "Combo") level that is applied to this match.                              |
+|`match.streakLevel`        |number    |The amount of consecutive matches successfully performed prior to the match.                                    |
+|`match.gapCount`           |number    |The number of gaps traversed by the sphere that has caused the match.                                           |
+|`match.smallestGapSize`    |number    |The size of the smallest gap traversed by the sphere that has caused the match.                                 |
 
 ### Sphere
 

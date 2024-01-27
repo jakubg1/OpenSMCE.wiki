@@ -56,7 +56,7 @@ Let's now imagine that we've decided to rename the `a` field to `num`, like so:
 ```
 
 We want the game to support both `num` and `a` as valid fields (for backwards compatibility).
-Let's assume that we've already renamed `a` to `num` everywhere else in the code. Then we just need to do this:
+Let's assume that we've already renamed `a` to `num` everywhere else in the code. What we need to do is to add backwards compatibility code *before* parsing the data:
 ```lua
 function SomeResConfig:new(path, data)
     data.num = data.num or data.a
@@ -67,7 +67,11 @@ function SomeResConfig:new(path, data)
 end
 ```
 
-Notice how we've introduced a new section, called the backwards compatibility section. The actual definitions (lines starting with `self.`) should remain as clean as possible.
+The parsing section (lines starting with `self.`) should remain as clean as possible.
 
 ### Virtual resources
-TBD
+There may be circumstances where a new resource type is added and is required for the game to work.
+In order to maintain compatibility in this case, we need to create **virtual resources**.
+They are resources which are also manifested by the Config Classes, but are not registered in the Resource Manager and only live in the parent Config Class. This means that you can't access them anywhere else but from that parent Config Class.
+
+... TBD ...

@@ -1,6 +1,12 @@
 **Here be dragons! This is a rough draft of features that will come in the next versions of OpenSMCE.**
 
-## Purpose
+## Overview
+The config classes have a whole folder allocated to them, which is located in `src/Configs`.
+The Resource Manager is using them to construct resources which are then used by the engine code.
+In order to accomplish this, the following things are performed:
+- `Color`s and `Vector2`s are automatically converted into `Color` and `Vector2` objects, respectively.
+- Expressions are parsed and constructed, ready to be evaluated.
+- Resource references are automatically resolved, and replaced with a resource taken from ResourceManager. Resource chain-loading is allowed.
 
 Config Classes act as an interface between raw JSON files and game objects themselves. They serve three major purposes:
 - They act as a resource resolver and loader, so that the processed data is ready to be used by game classes.

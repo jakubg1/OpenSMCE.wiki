@@ -1,0 +1,67 @@
+**Here be dragons! This is a rough draft of features that will come in the next versions of OpenSMCE.**
+
+## Purpose
+
+Config Classes act as an interface between raw JSON files and game objects themselves. They serve three major purposes:
+- They act as a resource resolver and loader, so that the processed data is ready to be used by game classes.
+- They act as a backwards compatibility layer, so that games can be run on newer engine versions despite the differences in file format.
+- They act as a data validator, rejecting wrong input and reporting errors to the user.
+
+## Examples
+
+### Starting example
+Let's say that you have the following file:
+```json
+{
+    "$schema": ...,
+    "a": 5.5,
+    "b": "Hello World!",
+    "c": 2
+}
+```
+The schema defines three fields for this structure, `a` which is a number, `b` which is a string, and an optional `c` field which is an integer (default value `0`).
+
+In order to ease the resource loading, each Config Class should include this line:
+
+```lua
+local utils = require("src.Configs.utils")
+```
+
+The config class constructor in this example would look like this:
+```lua
+function SomeResConfig:new(path, data)
+    self.a = utils.parseNumber(path, data.a)
+    self.b = utils.parseString(path, data.b)
+    self.c = utils.parseIntegerOpt(path, data.c, 0)
+end
+```
+
+For all possible types, there exists a `parse*` function which expects a required value and throws an error if it's not found, and a `parse*Opt` function which uses a default value (the default value might not exist, in that case `nil` is returned).
+
+### Backward compatibility 
+Let's now imagine that we've decided to rename the `a` field to `num`, like so:
+```json
+{
+    "$schema": ...,
+    "num": 5.5,
+    "b": "Hello World!",
+    "c": 2
+}
+```
+
+We want the game to support both `num` and `a` as valid fields (for backwards compatibility).
+Let's assume that we've already renamed `a` to `num` everywhere else in the code. Then we just need to do this:
+```lua
+function SomeResConfig:new(path, data)
+    data.num = data.num or data.a
+
+    self.num = utils.parseNumber(path, data.num)
+    self.b = utils.parseString(path, data.b)
+    self.c = utils.parseIntegerOpt(path, data.c, 0)
+end
+```
+
+Notice how we've introduced a new section, called the backwards compatibility section. The actual definitions (lines starting with `self.`) should remain as clean as possible.
+
+### Virtual resources
+TBD

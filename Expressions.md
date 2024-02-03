@@ -67,6 +67,83 @@ You can also use the following functions:
 - `getd(name, def)` - returns a value of a particular Expression Variable. If that variable doesn't exist, returns `def` instead.
   - **This syntax:** `"$expr{getd(\"testval\", 0)}"` **is discouraged! Use the following syntax instead:** `"$expr{[testval|0]}"`.
 
+## Under the hood
+Expressions' source file is located at `src/Expression.lua`.
+Expressions live in Config Classes, where they are constructed from data provided by the JSON file, as long as it has appropriate syntax (see above).
+During construction, two procedures happen in order to prepare the expression to be evaluated as fast as it's possible during the gameplay.
+These are **tokenization** and **compilation**.
+
+### Tokenization
+**Tokenization** is the act of dividing one big expression string into atomic chunks, so-called **tokens**. Tokens can be **numbers**, **strings**, **literals**, **operators** and **brackets**. The detailed procedure of obtaining tokens is provided in the `Expression:tokenize()` and `Expression:getToken()` functions.
+
+For example, the string `"-2 + (3 - randomf(1, 5))"` will be divided into the following tokens:
+```
+Token     |Type
+----------|-----------
+-u        |operator
+2         |number
++         |operator
+(         |bracket
+3         |number
+-         |operator
+randomf   |literal
+(         |bracket
+1         |number
+,         |operator
+5         |number
+)         |bracket
+)         |bracket
+```
+You can use the `ex` command to show the breakdown of an expression of choice.
+
+### Compilation
+This intermediate form is then rearranged and interpreted into a Reverse Polish Notation (**RPN**), which is the way the Expressions are actually stored. This process is called **compilation**. Look at the `Expression:compile()` function to learn how this process works.
+
+The result of this process is the final form of the Expression, which is a list of steps, each of them being either an **operator** or a **value**.
+For example, the above intermediate form translates to the following list of RPN steps:
+```
+2 (-u) 3 1 5 (randomf) (-) (+)
+```
+You can use the `exprt` command to show the RPN steps of an expression of choice. The words in round brackets are operators.
+
+### Evaluation
+This process happens every time we want to get a value from the Expression. The process is extremely simple: RPN steps are evaluated one after another. When a value is encountered, it gets added onto the stack. When an operator is encountered, it consumes some of the last items from the stack and adds the result of an operation as an another value.
+
+In principle, all we should have at the end is just one item on the stack - that's our result. However, the code does not check for this - it returns the bottommost item.
+
+Evaluation code is located in the `Expression:evaluate()` function.
+
+Example processing for the above example:
+```
+Step      |Stack
+----------|-------------------------
+2         |2
+(-u)      |-2
+3         |-2 3
+1         |-2 3 1
+5         |-2 3 1 5
+(randomf) |-2 3 3.281984
+(-)       |-2 -0.281984
+(+)       |-2.281984
+```
+Thus, the result of evaluating this Expression is `-2.281984`.
+
+Note that the `randomf` step is kept intact within the Expression's data - every time the Expression is evaluated, the result will be different.
+The same principle is used in `random`, `get` and `getd` tokens, which are not guaranteed to return the same value each time.
+
+The tokens are nearly always matching the operator/function names, with a key exception of the ternary operator `a ? b : c`. This translates to `c b a ?` - the `?` token takes three arguments here. The colon is effectively ignored.
+Although you can exploit this behavior, **we cannot guarantee this will work in the future - so please stand by the list of expressions available here!**
+
+The parameter count is also the same - although, in the future there's planned support for operands with a variable number of parameters. For example:
+```
+Expression    |RPN Notation
+--------------|--------------
+test()        |0 (test)
+test(a)       |a 1 (test)
+test(a, b, c) |c b a 3 (test)
+```
+The principle is simple - take a number, and that number is the number of arguments to be taken. This can be useful for multi-purpose functions, for example `getd` and `randomf` can be removed this way.
+
 ## Commands
 You can use the following console commands in order to test the expression system:
 - `expr <expression>` - Evaluates the value of an expression.

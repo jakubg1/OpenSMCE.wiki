@@ -86,7 +86,7 @@ Token     |Type
 (         |bracket
 3         |number
 -         |operator
-randomf   |literal
+randomf   |function
 (         |bracket
 1         |number
 ,         |operator
@@ -102,7 +102,7 @@ This intermediate form is then rearranged and interpreted into a Reverse Polish 
 The result of this process is the final form of the Expression, which is a list of steps, each of them being either an **operator** or a **value**.
 For example, the above intermediate form translates to the following list of RPN steps:
 ```
-2 (-u) 3 1 5 (randomf) (-) (+)
+2 (-u) 3 1 5 (,) (randomf) (-) (+)
 ```
 You can use the `exprt` command to show the RPN steps of an expression of choice. The words in round brackets are operators.
 
@@ -122,6 +122,7 @@ Step      |Stack
 3         |-2 3
 1         |-2 3 1
 5         |-2 3 1 5
+(,)       |-2 3 1 5
 (randomf) |-2 3 3.281984
 (-)       |-2 -0.281984
 (+)       |-2.281984

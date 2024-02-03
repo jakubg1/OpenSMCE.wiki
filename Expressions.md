@@ -74,7 +74,7 @@ During construction, two procedures happen in order to prepare the expression to
 These are **tokenization** and **compilation**.
 
 ### Tokenization
-**Tokenization** is the act of dividing one big expression string into atomic chunks, so-called **tokens**. Tokens can be **numbers**, **strings**, **literals**, **operators** and **brackets**. The detailed procedure of obtaining tokens is provided in the `Expression:tokenize()` and `Expression:getToken()` functions.
+**Tokenization** is the act of dividing one big expression string into atomic chunks, so-called **tokens**. Tokens can be **numbers**, **strings**, **literals**, **operators** or **brackets**. The detailed procedure of obtaining tokens is provided in the `Expression:tokenize()` and `Expression:getToken()` functions.
 
 For example, the string `"-2 + (3 - randomf(1, 5))"` will be divided into the following tokens:
 ```
@@ -107,7 +107,7 @@ For example, the above intermediate form translates to the following list of RPN
 You can use the `exprt` command to show the RPN steps of an expression of choice. The words in round brackets are operators.
 
 ### Evaluation
-This process happens every time we want to get a value from the Expression. The process is extremely simple: RPN steps are evaluated one after another. When a value is encountered, it gets added onto the stack. When an operator is encountered, it consumes some of the last items from the stack and adds the result of an operation as an another value.
+This process happens every time we want to get a value from the Expression. The process is extremely simple: RPN steps are evaluated one after another. When a value is encountered, it gets added onto the stack. When an operator is encountered, it consumes some of the most recent items from the stack and adds the result of an operation as an another value.
 
 In principle, all we should have at the end is just one item on the stack - that's our result. However, the code does not check for this - it returns the bottommost item.
 

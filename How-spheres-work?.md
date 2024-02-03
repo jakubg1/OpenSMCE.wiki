@@ -17,6 +17,7 @@ You of course look for a clear picture, aren't you? We've got you covered:
 
 ## Vise
 **Vises** (sometimes called **Scarabs**) are special spheres which appear at the end of each Sphere Chain. They are pushing spheres to the deadly end of the path (in Luxor, that's a pyramid). Or are they? They are in fact not! In OpenSMCE, it's not the presence of a vise that determines whether the spheres can move on their own - it's hardcoded to be the *last* Sphere Group of a Sphere Chain.
+This makes sense as in games where there aren't any Vises, like in *Zuma*, the last ball pushes the entire train forward.
 
 Vises don't match with any other spheres and are destroyed when all other spheres in its Chain are destroyed, or when two Sphere Chains merge.
 
@@ -53,5 +54,4 @@ When spheres with an Effect are destroyed, they can be destroyed alone, alongsid
 
 And by the way, match effects create their own effect groups too.
 
-## That's not it
-I will expand this article!
+... To be continued ...

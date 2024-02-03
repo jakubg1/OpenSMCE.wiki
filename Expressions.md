@@ -64,8 +64,16 @@ You can also use the following functions:
 - `clamp(a, min, max)` - returns the value of `a` clamped to the given minimum and maximum, e.g. `"$expr{clamp(5, 2, 3)}"` will resolve to `3`,
 - `get(name)` - returns a value of a particular Expression Variable. Crashes the game if that variable doesn't exist.
   - **This syntax:** `"$expr{get(\"testval\")}"` **is discouraged! Use the following syntax instead:** `"$expr{[testval]}"`.
-- `get(name, def)` - returns a value of a particular Expression Variable. If that variable doesn't exist, returns `def` instead.
+- `getd(name, def)` - returns a value of a particular Expression Variable. If that variable doesn't exist, returns `def` instead.
   - **This syntax:** `"$expr{getd(\"testval\", 0)}"` **is discouraged! Use the following syntax instead:** `"$expr{[testval|0]}"`.
+
+## Commands
+You can use the following console commands in order to test the expression system:
+- `expr <expression>` - Evaluates the value of an expression.
+- `exprt <expression>` - Shows the list of RPN steps of an expression.
+- `ex <expression>` - Shows the detailed lists of both the tokens an expression has been broken into, and the list of RPN steps generated from it. It also shows the final value of an expression.
+
+The entered expression will be evaluated with no contexts. It cannot contain spaces. Double quotes which are delimiting strings don't need to be escaped.
 
 ## Contexts
 **Here be dragons! This part is NOT implemented in the engine and is just a dream for now. Things may heavily change later!**

@@ -73,7 +73,7 @@ You can use the following console commands in order to test the expression syste
 - `exprt <expression>` - Shows the list of RPN steps of an expression.
 - `ex <expression>` - Shows the detailed lists of both the tokens an expression has been broken into, and the list of RPN steps generated from it. It also shows the final value of an expression.
 
-The entered expression will be evaluated with no contexts. It cannot contain spaces. Double quotes which are delimiting strings don't need to be escaped.
+The entered expression will be evaluated with no contexts. Double quotes which are delimiting strings don't need to be escaped.
 
 ## Contexts
 **Here be dragons! This part is NOT implemented in the engine and is just a dream for now. Things may heavily change later!**

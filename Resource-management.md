@@ -6,17 +6,19 @@ This article will show how the Resource Manager works and how to use it in the c
 Let's start with establishing a few key components which are present in the Resource Manager.
 
 ## Defining the resources
-A resource is a file that is located anywhere within the game's directory - in its root, or hidden somewhere in a folder. From the engine's perspective, it does not matter.
-The extension of any given resource is usually `.json`. There are a few resource types which don't follow this convention, though - these are the literal game assets: Images have a `.png` extension, Sounds have an `.ogg` extension, and Font Files have a `.ttf` extension.
+A resource is a file that is located anywhere within the game's directory - in its root, or hidden somewhere in a folder.
+Every resource has a type. For a `.png` file, this is `Image`, for an `.ogg` file, this is `Sound`, and for a `.ttf` file, this is `FontFile`.
 
-Since the file placement does not matter, and most of the resources have an identical extension, there needs to be a mechanism in place which can deduce of what type each given file is.
+However, most of the resources used in the game are sharing the same extension, that is `.json`.
+Because the resource placement does not determine its type, there is a mechanism in place which deduces of what type each given resource is.
 
-This is the controversial part, but it does the job: **The `.json` resource's type is deduced from its `$schema` field.** Yes, that's right. This is the field that allows field autocompletion in Visual Studio Code, which is already pretty hacky due to there being no way to specify an absolute path relative to the project's root directory.
-
+Currently, it is done in a hacky way: **The `.json` resource's type is deduced from its `$schema` field.**
 Specifically, the part after the `/schemas/` substring is considered. For example, `"$schema": "../../../../schemas/color_palette.json"` will transfer to `color_palette.json`, and as such map to the Color Palette type.
 All resource types can be created from paths to their schemas. This includes subfolders.
 
-The full list is as follows:
+Note that the way in which the game resolves resource types is not set in stone yet and may change in future versions of the engine.
+
+The full list of resource types is as follows:
 | String extracted from `$schema` field | Resource type |
 |-------------------|---------------|
 | sprite.json | sprite |

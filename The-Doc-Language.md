@@ -8,7 +8,11 @@ This ecosystem is comprised of the following components:
 - **HTML Documentation Files** - located in `doc/game/out/*.html`, not included in the repository - are HTML sites designed to easily browse the game documentation without the need of having an IDE.
 - **Structure Classes** - located in `src/Configs/*.lua` - are Lua classes which are part of the game code. They represent the data of a matching JSON structure, however with actual assets and other classes like Expressions baked into it, instead of raw references. They also are designed to handle backward compatibility with future versions of the engine starting from Beta 5.0.0, so the game code does not get messy elsewhere.
 - **Documentation Generator** - located in `doc/game/generate.py` is a Python script which converts the **Doc Language Files** into **JSON Schema Files**, **HTML Documentation Files** [upcoming] and **Structure Classes** [upcoming], using the **Documentation Generator Data**. It's the heart of the documentation system.
-- **Documentation Generator Data** - located in `doc/game/data.txt` is meant to be used for additional **HTML Documentation** pages which do not convey data for **Doc Language Files**, but the future purpose of it remains unknown for now. It will probably be deleted and superseded with more tags for **Doc Language Files**.
+- **Documentation Generator Data** (also called **DocLangHTML**) - located in `doc/game/data.txt` is meant to be used for additional **HTML Documentation** pages which do not convey data for **Doc Language Files**, but the future purpose of it remains unknown for now. It will probably be deleted and superseded with more tags for **Doc Language Files**.
+
+The flow can be also summarized in the following chart:
+![generator_chart](https://github.com/jakubg1/OpenSMCE/assets/24206305/053d4224-2a9e-457e-99e3-581d188b9559)
+**Note:** Structure Classes are missing from this chart.
 
 ## Doc Language Files
 Let's now look at the syntax of the files. It's really simple, kind of like Python!

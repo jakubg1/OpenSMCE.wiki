@@ -32,6 +32,8 @@ Let's now look at the syntax of the files. It's really simple, kind of like Pyth
   ```
   defines an optional field called `spawnDelay`, which can be any non-negative number and is described as "Time between the consecutive particle spawns, in seconds.". You can use Markdown in the descriptions, by the way!
 
+Despite all lines not starting with `-` being ignored, we recommend starting all comments with `#` so that nothing breaks in the future!
+
 ## Complex structures
 Not every schema is that simple, so in this section, we will introduce some more interesting structures.
 

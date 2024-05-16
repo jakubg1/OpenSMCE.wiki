@@ -11,7 +11,7 @@ This ecosystem is comprised of the following components:
 - **Documentation Generator Data** (also called **DocLangHTML**) - located in `doc/game/data.txt` is meant to be used for additional **HTML Documentation** pages which do not convey data for **Doc Language Files**, but the future purpose of it remains unknown for now. It will probably be deleted and superseded with more tags for **Doc Language Files**.
 
 The flow can be also summarized in the following chart:
-![generator_chart](https://github.com/jakubg1/OpenSMCE/assets/24206305/053d4224-2a9e-457e-99e3-581d188b9559)
+![generator_chart](https://github.com/jakubg1/OpenSMCE/assets/24206305/e936aec9-5c40-499d-9dbc-091d8133309a)
 **Note:** Structure Classes are missing from this chart.
 
 ## Doc Language Files

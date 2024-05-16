@@ -74,4 +74,6 @@ There may be circumstances where a new resource type is added and is required fo
 In order to maintain compatibility in this case, we need to create **virtual resources**.
 They are resources which are also manifested by the Config Classes, but are not registered in the Resource Manager and only live in the parent Config Class. This means that you can't access them anywhere else but from that parent Config Class.
 
+The plan is to... well, make any resource be able to be defined inline, which will create an anonymous/virtual resource. These resources cannot be accessed from the Resource Manager.
+
 ... TBD ...

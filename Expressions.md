@@ -25,7 +25,7 @@ The syntax of an Expression is quite simple. There are no functions, `if` blocks
 You can use the following variable types:
 - numbers (e.g. `0`, `5`, `-1`, `-3.5`),
 - booleans (`false`, `true`),
-- strings (e.g. `"hello"`, `""`). You cannot use apostrophes `'` to delimit a string - a good feature idea!
+- strings (e.g. `"hello"`, `""`, `'Apostrophes can be used too!'`).
 - There is also a limited support for Vector2's. You can only construct them with a `vec2` function (see below), and cannot obtain the X or Y coordinates back.
 
 The following operators are available:
@@ -36,7 +36,7 @@ The following operators are available:
 - division (`/`), e.g. `"$expr{2/3}"` will resolve to `0.66666666667`,
 - power (`^`), e.g. `"$expr{3^4}"` will resolve to `81`,
 - modulo (`%`), e.g. `"$expr{18%5}"` will resolve to `3`,
-- string concatenation (`..`), e.g. `"$expr{\"hello\" .. \"world\"}"` will resolve to `"helloworld"`,
+- string concatenation (`..`), e.g. `"$expr{'hello' .. 'world'}"` will resolve to `"helloworld"`,
 - equal (`==`), e.g. `"$expr{2==3}"` will resolve to `false`,
 - not equal (`!=`), e.g. `"$expr{2!=3}"` will resolve to `true`,
 - greater than (`>`), e.g. `"$expr{2>3}"` will resolve to `false`,

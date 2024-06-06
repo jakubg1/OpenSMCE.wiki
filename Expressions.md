@@ -166,44 +166,71 @@ To access a variable from an expression context, for the variable name, use the 
 Examples of expression contexts are listed below:
 
 ### Session
-
-The Session context is available for all Expressions.
+The Session context is available for all Expressions, and it exists most of the time.
+This Context will not exist if one of the following is true:
+- No Profile is selected at that moment.
+- The currently active Profile has no active session (no game in progress, i.e. they must start a new game).
 
 |Variable                   |Type      |Description                                                                            |
 |---------------------------|----------|---------------------------------------------------------------------------------------|
-|`session.score`            |number    |The current player's score. 0 if the player's session doesn't exist.                   |
-|`session.lives`            |number    |The current player's life count, or -1 if the life system doesn't have such.           |
-|`session.coins`            |number    |The current player's coin count, or -1 if the life system doesn't have such.           |
+|`session.score`            |number    |The current player's score.                                                            |
+|`session.lives`            |number    |The current player's life count. If the current life system does not have lives, this value does not exist. |
+|`session.coins`            |number    |The current player's coin count. If the current life system does not have coins, this value does not exist. |
 
 ### Match
-
 The Match context is available in Score Events, Sound Events and Collectible Generators associated with the Sphere Effect's config of which the spheres are being destroyed.
 
 Reminder: regular matches *also utilize sphere effects*.
 
-|Variable                   |Type      |Description                                                                                                     |
-|---------------------------|----------|----------------------------------------------------------------------------------------------------------------|
-|`match.color`              |number    |The color of the sphere that has caused this match.                                                             |
-|`match.font`               |string    |The match font of the sphere that has caused this match, defined in the `matchFont` field of that sphere config.|
-|`match.count`              |number    |How many spheres are being destroyed at once with this match.                                                   |
-|`match.cascadeLevel`       |number    |The cascade (Luxor's "Chain", Zuma's "Combo") level that is applied to this match.                              |
-|`match.streakLevel`        |number    |The amount of consecutive matches successfully performed prior to the match.                                    |
-|`match.gapCount`           |number    |The number of gaps traversed by the sphere that has caused the match.                                           |
-|`match.smallestGapSize`    |number    |The size of the smallest gap traversed by the sphere that has caused the match.                                 |
+|Variable                   |Type      |Description                                                                                         |
+|---------------------------|----------|----------------------------------------------------------------------------------------------------|
+|`match.length`             |number    |How many spheres are being destroyed at once with this match.                                       |
+|`match.streak`             |number    |The amount of consecutive matches successfully performed prior to the match.                        |
+|`match.streakBoost`        |boolean   |Whether this match has contributed to incrementing the consecutive match counter. For example, in cascades, only the first match will have this value guaranteed to be set to `true`. |
+|`match.cascade`            |number    |The cascade (Luxor's "Chain", Zuma's "Combo") level that is applied to this match.                  |
+|`match.gapCount`           |number    |The number of gaps traversed by the sphere that has caused the match.                               |
+|~~`match.smallestGapSize`~~|number    |~~The size of the smallest gap traversed by the sphere that has caused the match.~~ TBD             |
+|`match.color`              |number    |The color ID of the sphere that has caused this match.                                              |
 
 ### Sphere
+The Sphere context is available in a few places, but due to some bad code inconsistency, right now it has different contents depending on the exact place it is defined in.
 
-The Sphere context is available in Score Events, Sound Events and Collectible Generators associated with:
-- The sphere being destroyed (`destroyParticle` and `destroyCollectible` fields in Sphere data),
-- ???
+#### Sphere Selectors
+Sphere Selectors provide the following context variables that can be used only in itself.
 
-### Spheres
+Note: Sphere Selectors referenced in Collectible Effects have a limited set of parameters, because they don't have a reference position.
+Parameters which need this position will be absent.
 
-The Spheres context is available in Score Events associated with spheres:
-- being destroyed by Sphere Selectors (lightning, fireball, color bomb),
-- being destroyed by special sphere hit behaviors (daggers),
-- being destroyed by Path Entities (scorpion, pyramid blocker, black hole, etc.).
+|Variable                   |Type      |Description                                                                                         |
+|---------------------------|----------|----------------------------------------------------------------------------------------------------|
+|`sphere.distance`          |number    |The distance in pixels from the Sphere Selector's reference position. May not exist.                |
+|`sphere.distanceX`         |number    |The distance in pixels from the selector's reference position, but only along the X axis. May not exist. |
+|`sphere.object`            |*Sphere*  |The Sphere object in itself. Since Expressions cannot interact with them, they are only useful in equality checks. |
+|`sphere.color`             |number    |The sphere's color ID.                                                                              |
+|`sphere.isOffscreen`       |boolean   |True if the sphere is less than 16 pixels ahead of the spawn point.                                 |
 
-**Note: Sphere Selectors's sphere destruction causes to both trigger the Spheres context once, and a multitude of Sphere contexts - one for each sphere. Choose which one you want to use - you probably don't want both.**
+#### Score Events (per sphere in Sphere Selector Results)
+Alongside Sphere Selectors, a `scoreEventPerSphere` field can be provided, which executes one Score Event per each selected sphere.
+
+|Variable                   |Type      |Description                                                                                         |
+|---------------------------|----------|----------------------------------------------------------------------------------------------------|
+|`sphere.color`             |number    |The sphere's color ID.                                                                              |
+
+#### Score Events (defined in Lightning Storm data)
+This is defined in the `scoreEvent` field in the `lightningStorm` section of the `config/gameplay.json` file.
+
+|Variable                   |Type      |Description                                                                                         |
+|---------------------------|----------|----------------------------------------------------------------------------------------------------|
+|`sphere.color`             |number    |The sphere's color ID.                                                                              |
+
+#### Collectible Generators and Sound Events in Spheres
+Each Sphere config can have a `destroyCollectible` and/or a `destroySound` field. The Collectible Generators and Sound Events which are linked to in such config will have the following variables:
+
+|Variable                   |Type      |Description                                                                                         |
+|---------------------------|----------|----------------------------------------------------------------------------------------------------|
+|`sphere.offset`            |number    |The distance of this Sphere from the spawn point, in pixels. Negative if the Sphere is behind its path's spawn point. |
+|`sphere.offsetE`           |number    |The distance of this Sphere from the end point, in pixels. Negative if the Sphere is past its path's end point. |
+|`sphere.distance`          |number    |The distance of this Sphere from the spawn point to the end point, as a percentage value. `0` means the Sphere is at its spawn point. `1` means the Sphere is at its end point. Can be less than `0` and/or bigger than `1`! |
+|`sphere.crushed`           |boolean   |Exclusive to Scarabs (color=0). Set to `true` whenever this Sphere has been destroyed in a merger of two Sphere Chains. |
 
 ... To be continued ...

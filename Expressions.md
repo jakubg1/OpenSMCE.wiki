@@ -233,4 +233,16 @@ Each Sphere config can have a `destroyCollectible` and/or a `destroySound` field
 |`sphere.distance`          |number    |The distance of this Sphere from the spawn point to the end point, as a percentage value. `0` means the Sphere is at its spawn point. `1` means the Sphere is at its end point. Can be less than `0` and/or bigger than `1`! |
 |`sphere.crushed`           |boolean   |Exclusive to Scarabs (color=0). Set to `true` whenever this Sphere has been destroyed in a merger of two Sphere Chains. |
 
+### Event
+This is a context that's exclusive to Score Events and can be only used in the `text` field.
+
+|Variable                   |Type      |Description                                                                                         |
+|---------------------------|----------|----------------------------------------------------------------------------------------------------|
+|`event.score`              |number    |The score that has been calculated for this Score Event, including any difficulty multipliers, if applicable. Use this for dynamic score labels. |
+
+### To Do
+- `entity`
+- `selector`
+- `hitSphere`
+
 ... To be continued ...

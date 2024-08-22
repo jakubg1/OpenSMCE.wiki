@@ -8,7 +8,12 @@ The most important piece of knowledge about OpenSMCE is about how spheres are or
 - **Sphere Groups** - These are groups of spheres which move together and cannot be split by themselves. You can split a Sphere Group into two by destroying one or more balls in the middle - then, the both halves become their own sphere groups. They can of course merge, too! Each Sphere Group contains one or more...
 - **Spheres** - These are fundamental for the game and the easiest to visualize. They're just... spheres, that's all there is to it. However, they can have some interesting properties we'll look into later.
 
-We also need to talk about ordering, because it's wacky. [todo]
+We also need to talk about ordering, because it's wacky.
+- **Sphere Chains** are ordered front to back.
+- **Sphere Groups** are also ordered front to back.
+- But, **Spheres** are ordered back to front.
+
+By "front" we mean closer to the path's exit point, while "back" means closer to the path's spawn point.
 
 You of course look for a clear picture, aren't you? We've got you covered:
 ![obraz](https://github.com/jakubg1/OpenSMCE/assets/24206305/665b120e-1abd-4490-a703-5aa58067138a)

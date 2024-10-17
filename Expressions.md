@@ -13,8 +13,15 @@ Each of such fields can have either a constant (a value of an appropriate type) 
 
 Since implementing new value types is against the JSON spirit, Expressions utilize strings instead, formatted in the following way:
 ```
+"${<expression>}"
+```
+
+You might find some old entries formatted like this:
+```
 "$expr{<expression>}"
 ```
+but this syntax is no longer supported.
+
 For the sake of completeness, this syntax will be preserved throughout the entire page.
 
 Under the hood, in config classes, the `$expr` form is stored in the form of an `Expression` class instance.
@@ -29,43 +36,43 @@ You can use the following variable types:
 - There is also a limited support for Vector2's. You can only construct them with a `vec2` function (see below), and cannot obtain the X or Y coordinates back.
 
 The following operators are available:
-- addition (`+`), e.g. `"$expr{2+2}"` will resolve to `4`,
-- subtraction (`-`), e.g. `"$expr{2-4}"` will resolve to `-2`,
-- unary minus (`-`), e.g. `"$expr{-4}"` will resolve to `-4`,
-- multiplication (`*`), e.g. `"$expr{2*4}"` will resolve to `8`,
-- division (`/`), e.g. `"$expr{2/3}"` will resolve to `0.66666666667`,
-- power (`^`), e.g. `"$expr{3^4}"` will resolve to `81`,
-- modulo (`%`), e.g. `"$expr{18%5}"` will resolve to `3`,
-- string concatenation (`..`), e.g. `"$expr{'hello' .. 'world'}"` will resolve to `"helloworld"`,
-- equal (`==`), e.g. `"$expr{2==3}"` will resolve to `false`,
-- not equal (`!=`), e.g. `"$expr{2!=3}"` will resolve to `true`,
-- greater than (`>`), e.g. `"$expr{2>3}"` will resolve to `false`,
-- lower than (`<`), e.g. `"$expr{2<3}"` will resolve to `true`,
-- greater or equal to (`>=`), e.g. `"$expr{2>=2}"` will resolve to `true`,
-- lower or equal to (`<=`), e.g. `"$expr{2<=2}"` will resolve to `true`,
-- logic OR (`||`), e.g. `"$expr{true||false}"` will resolve to `true`,
-- logic AND (`&&`), e.g. `"$expr{true&&false}"` will resolve to `false`,
-- logic NOT (`!`), e.g. `"$expr{!true}"` will resolve to `false`,
-- ternary if (`?` `:`), e.g. `"$expr{false ? 2 : 3}"` will resolve to `3`.
+- addition (`+`), e.g. `"${2+2}"` will resolve to `4`,
+- subtraction (`-`), e.g. `"${2-4}"` will resolve to `-2`,
+- unary minus (`-`), e.g. `"${-4}"` will resolve to `-4`,
+- multiplication (`*`), e.g. `"${2*4}"` will resolve to `8`,
+- division (`/`), e.g. `"${2/3}"` will resolve to `0.66666666667`,
+- power (`^`), e.g. `"${3^4}"` will resolve to `81`,
+- modulo (`%`), e.g. `"${18%5}"` will resolve to `3`,
+- string concatenation (`..`), e.g. `"${'hello' .. 'world'}"` will resolve to `"helloworld"`,
+- equal (`==`), e.g. `"${2==3}"` will resolve to `false`,
+- not equal (`!=`), e.g. `"${2!=3}"` will resolve to `true`,
+- greater than (`>`), e.g. `"${2>3}"` will resolve to `false`,
+- lower than (`<`), e.g. `"${2<3}"` will resolve to `true`,
+- greater or equal to (`>=`), e.g. `"${2>=2}"` will resolve to `true`,
+- lower or equal to (`<=`), e.g. `"${2<=2}"` will resolve to `true`,
+- logic OR (`||`), e.g. `"${true||false}"` will resolve to `true`,
+- logic AND (`&&`), e.g. `"${true&&false}"` will resolve to `false`,
+- logic NOT (`!`), e.g. `"${!true}"` will resolve to `false`,
+- ternary if (`?` `:`), e.g. `"${false ? 2 : 3}"` will resolve to `3`.
 - You can also use round brackets in order to manipulate the order of operations.
 
 You can also use the following functions:
-- `floor(n)` - rounds a number down, e.g. `"$expr{floor(2.5)}"` will resolve to `2`,
-- `ceil(n)` - rounds a number up, e.g. `"$expr{ceil(2.5)}"` will resolve to `3`,
-- `round(n)` - rounds to a nearest integer, e.g. `"$expr{round(2.45)}"` will resolve to `2`,
-- `random()` - returns a random number in range `[0, 1)`, e.g. `"$expr{random()}"` will resolve to `0.48267382917`,
-- `randomf(a, b)` - returns a random number in range `[a, b)`, including non-integer numbers, e.g. `"$expr{randomf(1, 5)}"` will resolve to `2.09681385721`,
-- `vec2(x, y)` - returns a Vector2 with defined X and Y axes, e.g. `"$expr{vec2(5, 2)}"` will resolve to `(5, 2)`,
-- `sin(theta)` - returns a sine of an angle (in radians), e.g. `"$expr{sin(0)}"` will resolve to `0`,
-- `cos(theta)` - returns a cosine of an angle (in radians), e.g. `"$expr{cos(0)}"` will resolve to `1`,
-- `tan(theta)` - returns a tangent of an angle (in radians), e.g. `"$expr{tan(0)}"` will resolve to `0`,
-- `max(a, b)` - returns the bigger of two values, e.g. `"$expr{max(2, 5)}"` will resolve to `5`,
-- `min(a, b)` - returns the lower of two values, e.g. `"$expr{min(2, 5)}"` will resolve to `2`,
-- `clamp(a, min, max)` - returns the value of `a` clamped to the given minimum and maximum, e.g. `"$expr{clamp(5, 2, 3)}"` will resolve to `3`,
+- `floor(n)` - rounds a number down, e.g. `"${floor(2.5)}"` will resolve to `2`,
+- `ceil(n)` - rounds a number up, e.g. `"${ceil(2.5)}"` will resolve to `3`,
+- `round(n)` - rounds to a nearest integer, e.g. `"${round(2.45)}"` will resolve to `2`,
+- `random()` - returns a random number in range `[0, 1)`, e.g. `"${random()}"` will resolve to `0.48267382917`,
+- `randomf(a, b)` - returns a random number in range `[a, b)`, including non-integer numbers, e.g. `"${randomf(1, 5)}"` will resolve to `2.09681385721`,
+- `vec2(x, y)` - returns a Vector2 with defined X and Y axes, e.g. `"${vec2(5, 2)}"` will resolve to `(5, 2)`,
+- `sin(theta)` - returns a sine of an angle (in radians), e.g. `"${sin(0)}"` will resolve to `0`,
+- `cos(theta)` - returns a cosine of an angle (in radians), e.g. `"${cos(0)}"` will resolve to `1`,
+- `tan(theta)` - returns a tangent of an angle (in radians), e.g. `"${tan(0)}"` will resolve to `0`,
+- `max(a, b)` - returns the bigger of two values, e.g. `"${max(2, 5)}"` will resolve to `5`,
+- `min(a, b)` - returns the lower of two values, e.g. `"${min(2, 5)}"` will resolve to `2`,
+- `clamp(a, min, max)` - returns the value of `a` clamped to the given minimum and maximum, e.g. `"${clamp(5, 2, 3)}"` will resolve to `3`,
 - `get(name)` - returns a value of a particular Expression Variable. Crashes the game if that variable doesn't exist.
-  - **This syntax:** `"$expr{get(\"testval\")}"` **is discouraged! Use the following syntax instead:** `"$expr{[testval]}"`.
+  - **This syntax:** `"${get(\"testval\")}"` **is discouraged! Use the following syntax instead:** `"${[testval]}"`.
 - `getd(name, def)` - returns a value of a particular Expression Variable. If that variable doesn't exist, returns `def` instead.
-  - **This syntax:** `"$expr{getd(\"testval\", 0)}"` **is discouraged! Use the following syntax instead:** `"$expr{[testval|0]}"`.
+  - **This syntax:** `"${getd(\"testval\", 0)}"` **is discouraged! Use the following syntax instead:** `"${[testval|0]}"`.
 
 ## Under the hood
 Expressions' source file is located at `src/Expression.lua`.

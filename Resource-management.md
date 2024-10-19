@@ -20,25 +20,6 @@ Note that the way in which the game resolves resource types is not set in stone 
 
 The full list of resource types is as follows:
 
-
-		["sprite.json"] = "sprite",
-		["sound_event.json"] = "soundEvent",
-		["music_track.json"] = "music",
-		["particle.json"] = "particle",
-		["font.json"] = "font",
-		["color_palette.json"] = "colorPalette",
-		["config/sphere.json"] = "sphere",
-		["config/sphere_effect.json"] = "sphereEffect",
-		["config/collectible.json"] = "collectible",
-		["config/color_generator.json"] = "colorGenerator",
-		["config/shooter.json"] = "shooter",
-		["config/level.json"] = "level",
-		["ui2/animation.json"] = "ui2AnimationConfig",
-		["ui2/node.json"] = "ui2NodeConfig",
-		["ui2/sequence.json"] = "ui2SequenceConfig"
-
-
-
 | String extracted from `$schema` field | Resource type |
 |-------------------|---------------|
 | sprite.json | sprite |

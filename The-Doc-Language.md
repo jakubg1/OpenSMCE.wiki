@@ -40,6 +40,18 @@ Let's now look at the syntax of the files. It's really simple, kind of like Pyth
   ```
   - spawnDelay* (number) [>=0] - Time between the consecutive particle spawns, in seconds.
   ```
+- Defining objects is very easy as well:
+  ```
+  - someObject (object) - A container for two integers and a string.
+    - number1 (integer) - The first integer.
+    - number2 (integer) - The second integer.
+    - text (string) - The string value.
+  ```
+- As well as arrays. In this case, you define a single nameless child, which must match all of that table's elements:
+  ```
+  - listOfNumbers (array) - A list of negative numbers.
+    - (number) [<0] - A negative number.
+  ```
 
 Despite all lines not starting with `-` being ignored, we recommend starting all comments with `#` so that nothing breaks in the future!
 

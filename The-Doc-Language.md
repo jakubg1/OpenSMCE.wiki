@@ -18,6 +18,7 @@ The flow can be also summarized in the following chart:
 Let's now look at the syntax of the files. It's really simple, kind of like Python!
 
 - All lines which contribute to the **JSON Schema Files** start with a dash (`-`), preceded by a number of indents to indicate a hierarchy tree.
+- Note that indents need to be **singular Tab characters**. Spaces or double tabs are not supported.
 - Next, we give a **name** for the value, unless we are describing the root object, or the element of an array.
   - We can place a star (`*`) right after the name to indicate that this field is optional and may not exist in the file.
 - Now, we need to assign a type for that value. We put the type in round brackets, like so: `(number)`.
@@ -30,11 +31,15 @@ Let's now look at the syntax of the files. It's really simple, kind of like Pyth
   - We can also assign a few valid types for a field by separating them with the pipe (`|`) character, e.g. `Color|ColorPalette`.
 - Numbers (and integers) can also have only selected ranges allowed, by specifying them in square brackets, e.g. `[>0]`, `[<=4]` or `[>=-1,<=1]`.
 - At last, we provide a description to an element by separating it with a space, dash and another space (` - `).
-- For example, this line:
+  - You can use a few Markdown styles: `*italic*`, `**bold**`, `***bold italic***` and `` `code` ``.
+- For example, in order to define a simple string field, we can use the following:
+  ```
+  - name (string) - The name of an object.
+  ```
+- This example defines an optional non-negative number field:
   ```
   - spawnDelay* (number) [>=0] - Time between the consecutive particle spawns, in seconds.
   ```
-  defines an optional field called `spawnDelay`, which can be any non-negative number and is described as "Time between the consecutive particle spawns, in seconds.". You can use Markdown in the descriptions, by the way!
 
 Despite all lines not starting with `-` being ignored, we recommend starting all comments with `#` so that nothing breaks in the future!
 

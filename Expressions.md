@@ -200,41 +200,40 @@ Reminder: regular matches *also utilize sphere effects*.
 |`match.color`              |number    |The color ID of the sphere that has caused this match.                                              |
 
 ### Sphere
-The Sphere context is available in a few places, but due to some bad code inconsistency, right now it has different contents depending on the exact place it is defined in.
+The Sphere context is available in a few places.
 
-#### Sphere Selectors
+#### Sphere Selectors (and Score Events per sphere in Sphere Selector Results)
 Sphere Selectors provide the following context variables that can be used only in itself.
+Alongside Sphere Selectors, a `scoreEventPerSphere` field can be provided, which executes one Score Event per each selected sphere.
 
 Note: Sphere Selectors referenced in Collectible Effects have a limited set of parameters, because they don't have a reference position.
 Parameters which need this position will be absent.
 
 |Variable                   |Type      |Description                                                                                         |
 |---------------------------|----------|----------------------------------------------------------------------------------------------------|
-|`sphere.distance`          |number    |The distance in pixels from the Sphere Selector's reference position. May not exist.                |
-|`sphere.distanceX`         |number    |The distance in pixels from the selector's reference position, but only along the X axis. May not exist. |
 |`sphere.object`            |*Sphere*  |The Sphere object in itself. Since Expressions cannot interact with them, they are only useful in equality checks. |
 |`sphere.color`             |number    |The sphere's color ID.                                                                              |
 |`sphere.isOffscreen`       |boolean   |True if the sphere is less than 16 pixels ahead of the spawn point.                                 |
-
-#### Score Events (per sphere in Sphere Selector Results)
-Alongside Sphere Selectors, a `scoreEventPerSphere` field can be provided, which executes one Score Event per each selected sphere.
-
-|Variable                   |Type      |Description                                                                                         |
-|---------------------------|----------|----------------------------------------------------------------------------------------------------|
-|`sphere.color`             |number    |The sphere's color ID.                                                                              |
+|`sphere.distance`          |number    |The distance in pixels from the Sphere Selector's reference position. May not exist.                |
+|`sphere.distanceX`         |number    |The distance in pixels from the selector's reference position, but only along the X axis. May not exist. |
 
 #### Score Events (defined in Lightning Storm data)
 This is defined in the `scoreEvent` field in the `lightningStorm` section of the `config/gameplay.json` file.
 
 |Variable                   |Type      |Description                                                                                         |
 |---------------------------|----------|----------------------------------------------------------------------------------------------------|
+|`sphere.object`            |*Sphere*  |The Sphere object in itself. Since Expressions cannot interact with them, they are only useful in equality checks. |
 |`sphere.color`             |number    |The sphere's color ID.                                                                              |
+|`sphere.isOffscreen`       |boolean   |True if the sphere is less than 16 pixels ahead of the spawn point.                                 |
 
 #### Collectible Generators and Sound Events in Spheres
 Each Sphere config can have a `destroyCollectible` and/or a `destroySound` field. The Collectible Generators and Sound Events which are linked to in such config will have the following variables:
 
 |Variable                   |Type      |Description                                                                                         |
 |---------------------------|----------|----------------------------------------------------------------------------------------------------|
+|`sphere.object`            |*Sphere*  |The Sphere object in itself. Since Expressions cannot interact with them, they are only useful in equality checks. |
+|`sphere.color`             |number    |The sphere's color ID.                                                                              |
+|`sphere.isOffscreen`       |boolean   |True if the sphere is less than 16 pixels ahead of the spawn point.                                 |
 |`sphere.offset`            |number    |The distance of this Sphere from the spawn point, in pixels. Negative if the Sphere is behind its path's spawn point. |
 |`sphere.offsetE`           |number    |The distance of this Sphere from the end point, in pixels. Negative if the Sphere is past its path's end point. |
 |`sphere.distance`          |number    |The distance of this Sphere from the spawn point to the end point, as a percentage value. `0` means the Sphere is at its spawn point. `1` means the Sphere is at its end point. Can be less than `0` and/or bigger than `1`! |

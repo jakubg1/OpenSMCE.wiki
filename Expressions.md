@@ -62,9 +62,9 @@ You can also use the following functions:
 - `min(a, b)` - returns the lower of two values, e.g. `"${min(2, 5)}"` will resolve to `2`,
 - `clamp(a, min, max)` - returns the value of `a` clamped to the given minimum and maximum, e.g. `"${clamp(5, 2, 3)}"` will resolve to `3`,
 - `get(name)` - returns a value of a particular Expression Variable. Crashes the game if that variable doesn't exist.
-  - **This syntax:** `"${get(\"testval\")}"` **is discouraged! Use the following syntax instead:** `"${[testval]}"`.
-- `getd(name, def)` - returns a value of a particular Expression Variable. If that variable doesn't exist, returns `def` instead.
-  - **This syntax:** `"${getd(\"testval\", 0)}"` **is discouraged! Use the following syntax instead:** `"${[testval|0]}"`.
+  - **The** `"${get('value')}"` **syntax is discouraged! Write this instead:** `"${[value]}"`.
+- `getd(name, default)` - returns a value of a particular Expression Variable. If that variable doesn't exist, returns `default` instead.
+  - **The** `"${getd('value', 0)}"` **syntax is discouraged! Write this instead:** `"${[value|0]}"`.
 
 ## Under the hood
 Expressions' source file is located at `src/Expression.lua`.

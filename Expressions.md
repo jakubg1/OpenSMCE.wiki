@@ -16,15 +16,7 @@ Since implementing new value types is against the JSON spirit, Expressions utili
 "${<expression>}"
 ```
 
-You might find some old entries formatted like this:
-```
-"$expr{<expression>}"
-```
-but this syntax is no longer supported.
-
-For the sake of completeness, this syntax will be preserved throughout the entire page.
-
-Under the hood, in config classes, the `$expr` form is stored in the form of an `Expression` class instance.
+Under the hood, in Config Classes, Expressions are stored in the form of an `Expression` class instance.
 
 ## Syntax
 The syntax of an Expression is quite simple. There are no functions, `if` blocks, or `for`/`while` loops. However, with what you have, you can most likely still achieve the results you are hoping for.

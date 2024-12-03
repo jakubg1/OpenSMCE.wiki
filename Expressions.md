@@ -153,8 +153,6 @@ You can use the following console commands in order to test the expression syste
 The entered expression will be evaluated with no contexts. Double quotes which are delimiting strings don't need to be escaped.
 
 ## Contexts
-**Here be dragons! This part is NOT implemented in the engine and is just a dream for now. Things may heavily change later!**
-
 For high flexibility, Expressions can use parameters specific to what's currently going on in the game. However, a certain variable will sometimes not make sense (like match-related values in bonus scarab parameters).
 As such, some variables are only available in some cases. To help with what's available in each case, the variables are grouped in what's called **Expression Contexts**. In some cases, an expression will have a well defined list of parameters, but in other cases (like sound events) the context will depend on where the sound event is used.
 

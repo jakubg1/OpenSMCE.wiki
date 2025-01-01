@@ -201,7 +201,7 @@ Parameters which need this position will be absent.
 
 |Variable                   |Type      |Description                                                                                         |
 |---------------------------|----------|----------------------------------------------------------------------------------------------------|
-|`sphere.object`            |*Sphere*  |The Sphere object in itself. Since Expressions cannot interact with them, they are only useful in equality checks. |
+|`sphere.object`            |*Sphere*  |The Sphere object in itself. Since Expressions cannot interact with them, they are only useful in equality checks. For example, in Sphere Selectors, use the condition: `${[sphere.object] == [hitSphere.object]}` in order to select *only* the hit sphere, like daggers do. |
 |`sphere.color`             |number    |The sphere's color ID.                                                                              |
 |`sphere.isOffscreen`       |boolean   |True if the sphere is less than 16 pixels ahead of the spawn point.                                 |
 |`sphere.distance`          |number    |The distance in pixels from the Sphere Selector's reference position. May not exist.                |

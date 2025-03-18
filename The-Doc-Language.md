@@ -25,7 +25,7 @@ Let's now look at the syntax of the files. It's really simple, kind of like Pyth
   - For the type we can use:
     - a basic JSON type (`number`, `integer`, `string`, `boolean`, `array` or `object`),
     - an object type/reference used by OpenSMCE (such as `Vector2`, `Sprite`, `SoundEvent` or `CollectibleGenerator`),
-    - or an expression form by applying a `%` prefix (`%number`, `%integer`, `%string`, `%boolean` or `%Vector2`).
+    - or an expression form by applying a `$` prefix (`$number`, `$integer`, `$string`, `$boolean` or `$Vector2`).
   - We can also assign a few valid types for a field by separating them with the pipe (`|`) character, e.g. `Color|ColorPalette`.
 - Numbers (and integers) can also have only selected ranges allowed, by specifying them in square brackets, e.g. `[>0]`, `[<=4]` or `[>=-1,<=1]`.
 - At last, we provide a description to an element by separating it with a space, dash and another space (` - `).

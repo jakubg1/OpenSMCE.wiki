@@ -1,3 +1,5 @@
+> *Written for version: **Beta 4.11.0 - Dev***
+
 Resources are units of data which usually take a form of files, but can also be embedded within one another.
 
 When any game is loaded, OpenSMCE scans the game folder for resources. All found resources are stored and can be used by the engine.
@@ -18,7 +20,10 @@ The game scans the `$schema` field and assumes the resource type to be the same 
 
 It is recommended, but optional, to use Visual Studio Code and open the game directory as a workspace for easier resource manipulation. The schemas provide the only up-to-date version of documentation and, combined with other features of VS Code, allow for much smoother and better editing experience.
 
-When defined correctly, the game will automatically load the corresponding resource and you should be able to spot its path in the engine log.
+When defined correctly, the game will automatically load the corresponding resource. If it has been loaded correctly, you should see a line in the console like this:
+```
+[ LOG ]   [ResourceManager2] spheres/sphere_2.json (Sphere) OK!
+```
 
 Where the resource is located doesn't matter for the most part. However, there are a few restrictions:
 - The `maps` directory is not scanned, because its subfolders are hardcoded to load only when their corresponding maps are loaded.
@@ -26,3 +31,13 @@ Where the resource is located doesn't matter for the most part. However, there a
 - **Levels** must be contained directly in the `config/levels` directory and their name must follow the pattern `level_X.json`, where `X` is the integer level ID used throughout the game.
 - **Color Generators** must be contained directly in the `config/color_generators` directory.
 
+> ***UI layouts use a separate legacy system and are not considered resources.***
+
+## Anonymous resources
+
+Sometimes it is inefficient to create a separate file for a resource which requires some data from another field.
+In such cases, one can specify a resource inside another one simply by specifying its data. The `$schema` field is not needed in such cases.
+
+Anonymous resources **do not** have any way to refer to them, which makes them unusable or may cause bugs/crashes in some cases. Keep this in mind!
+
+> ***Right now, schemas for some resource types do not support inlining one resource inside another one. This will be fixed soon.***

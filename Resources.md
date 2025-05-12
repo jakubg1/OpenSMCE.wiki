@@ -38,6 +38,12 @@ Where the resource is located doesn't matter for the most part. However, there a
 Sometimes it is inefficient to create a separate file for a resource which requires some data from another field.
 In such cases, one can specify a resource inside another one simply by specifying its data. The `$schema` field is not needed in such cases.
 
-Anonymous resources **do not** have any way to refer to them, which makes them unusable or may cause bugs/crashes in some cases. Keep this in mind!
+Anonymous resources **do not** have any way to refer to them, which makes them usable only if they are only ever going to be used by their parent resources.
+
+Also, some resources cannot be inlined due to issues when resolving a resource from a saved game:
+- **Collectibles**
+- **Projectiles**
+
+Saving the game with these entities inlined will cause a crash, because anonymous resources do not have any reference path, which is necessary to store information about which particular Collectible/Projectile the entity was an instance of.
 
 > ***Right now, schemas for some resource types do not support inlining one resource inside another one. This will be fixed soon.***

@@ -1,0 +1,28 @@
+Resources are units of data which usually take a form of files, but can also be embedded within one another.
+
+When any game is loaded, OpenSMCE scans the game folder for resources. All found resources are stored and can be used by the engine.
+
+## Adding a resource
+
+In order to add a resource, you need to create a new file anywhere in the game's directory.
+Certain resource types must follow the following file extensions:
+  - **Images**: `.png`
+  - **Sounds**: `.ogg`, `.mp3` or `.wav`
+  - **Font Files**: `.ttf`
+
+All other resources must be JSON files with a `.json` extension.
+
+Because there are so many different resource types with the `.json` extension, there is a discrimination mechanism which tells them apart.
+**All JSON files must contain the `$schema` field.** That field must point to a valid schema file, which is available in the `schemas` directory in the main game folder. This directory is available both in the source code as well as included in all OpenSMCE releases.
+The game scans the `$schema` field and assumes the resource type to be the same as the corresponding schema file.
+
+It is recommended, but optional, to use Visual Studio Code and open the game directory as a workspace for easier resource manipulation. The schemas provide the only up-to-date version of documentation and, combined with other features of VS Code, allow for much smoother and better editing experience.
+
+When defined correctly, the game will automatically load the corresponding resource and you should be able to spot its path in the engine log.
+
+Where the resource is located doesn't matter for the most part. However, there are a few restrictions:
+- The `maps` directory is not scanned, because its subfolders are hardcoded to load only when their corresponding maps are loaded.
+- **Spheres** must be contained directly in the `spheres` directory and their name must follow the pattern `sphere_X.json`, where `X` is the integer sphere ID used throughout the game.
+- **Levels** must be contained directly in the `config/levels` directory and their name must follow the pattern `level_X.json`, where `X` is the integer level ID used throughout the game.
+- **Color Generators** must be contained directly in the `config/color_generators` directory.
+

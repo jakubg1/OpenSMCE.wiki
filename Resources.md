@@ -47,3 +47,22 @@ Also, some resources cannot be inlined due to issues when resolving a resource f
 Saving the game with these entities inlined will cause a crash, because anonymous resources do not have any reference path, which is necessary to store information about which particular Collectible/Projectile the entity was an instance of.
 
 > ***Right now, schemas for some resource types do not support inlining one resource inside another one. This will be fixed soon.***
+
+## Resource aliases
+
+> ***This feature is not yet available in the latest release of OpenSMCE.***
+
+Starting from Beta 4.11.0, you can define resource aliases. They can be used to enable specifying a resource with a name, rather than its full path.
+
+In order to create a resource alias, simply add an `_alias` field to the resource file.
+The alias can be any string or integer value.
+For example, instead of referring to a Sphere resource by `"spheres/blue.json"` you can refer to it as `1` if you add the following field to the `spheres/blue.json` file:
+```
+"_alias": 1
+```
+
+Each alias can be used only once per resource type. If the same alias is used twice with the same resource type, the game will throw an error during the loading process.
+Aliased resources can be still referred to by their full paths, but it is preferred to always use either an alias or the full path for consistency.
+When a reference to a resource is saved, it will always prefer an alias, if one is provided.
+
+> ***Anonymous resources cannot be aliased!***

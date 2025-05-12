@@ -17,28 +17,19 @@ Because making each of these separately would not be efficient, a DocLang format
 In the `doc/game/data` directory, create a new `.docl` file containing the data structure for the new resource type. You can find more information about the file syntax [here](The-Doc-Language#doc-language-files) or browse the existing files.
 
 ## 2. Convert the files
-Next, open your command line and launch the Python script `doc/game/generate.py` (yes, you need Python 3) with the `-a` argument.
+Next, open your command line. Navigate to `doc/game/` and then launch the Python script `generate.py` (yes, you need Python 3) with the `-a` argument.
 
-While the schemas will be dropped in-place, Config Classes are not (this will be the behavior for a while). They are placed in `doc/game/out_lua` instead, so you need to manually move them to the `src/Configs` directory. Do this with your resource type file.
+While the schemas will be dropped in-place, Config Classes are not (this will be the behavior for a while).
+
+In order to deploy the Config Classes, you need to generate them first by launching `generate.py -c`. This will regenerate all Config Classes and place them in the `doc/game/out_lua` directory.
+Then, you need to manually move the corresponding Config Class into the `src/Configs` directory.
+
+When you update your resource, schemas and Config Classes will be dropped in-place whenever you launch `generate.py -a`.
 
 ## 3. Hook the type up
 This is the tricky part. You still need to write quite a few lines by hand.
 
-First of all, in `src/ResourceManager.lua`:
-1. Add an import: `local YourTypeConfig = require("src.Configs.YourType")`
-2. Register the resource in the `self.RESOURCE_TYPES` table: `yourType = {extension = "json", constructor = YourTypeConfig, paramSet = 2}`
-3. Register the schema to type lookup in the `self.SCHEMA_TO_RESOURCE_MAP` table: `["your_type.json"] = "yourType"`
-4. Add a resource getter:
-  ```
----Retrieves a Your Type Config by a given path.
----@param path string The resource path.
----@return YourTypeConfig
-function ResourceManager:getYourTypeConfig(path)
-	return self:getAsset(path, "your type")
-end
-  ```
-
-Then, in `src/Configs/utils.lua`:
+In `src/Configs/utils.lua`:
 1. Add an import: `local YourTypeConfig = require("src.Configs.YourType")`
 2. Add resource getters - for mandatory and optional versions:
   ```
@@ -61,6 +52,6 @@ You should be able to define your custom resource now! Just remember to provide 
 ```
 [3.929488] [ResourceManager2] test/my_resource.json OK!
 ```
-The other thing to keep in mind is that the Config Class generator script can sometimes generate an incorrect Lua syntax (or even crash!), which might result in the resource not being properly loaded. The generator might not do too well when it comes to very complex structures, but I'll do my best to avoid these situations! You can always report any problems in the [Issues](https://github.com/jakubg1/OpenSMCE/issues) page.
+The other thing to keep in mind is that the Config Class generator script can sometimes generate an incorrect Lua syntax (or even crash!), which might result in the resource not being properly loaded. The generator might not do too well when it comes to very complex structures, but I'll do my best to avoid these situations! You can always report any problems on the [Issues](https://github.com/jakubg1/OpenSMCE/issues) page.
 
 As you can see, there are a lot of things to be automated in order for resources to be properly dynamically defined. I don't want to lose the power Visual Studio Code gives me with its type inferring, so that will stay! Most likely, the Python script will grow instead and automatically define all the required functions, both for Config Class Utils and for the Resource Manager.

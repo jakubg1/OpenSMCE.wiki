@@ -48,4 +48,75 @@ Also, some resources cannot be inlined due to issues when resolving a resource f
 Saving the game with these entities inlined will cause a crash, because anonymous resources do not have any reference path, which is necessary to store information about which particular Collectible/Projectile the entity was an instance of.
 
 > [!WARNING]
-> ***Right now, schemas for some resource types do not support inlining one resource inside another one. This will be fixed soon.***
+> ***Resource inlining is not yet supported by some schemas. As a result, in some cases, the editor will show a warning even if the inlined resource is configured correctly. This behavior will be fixed at some point.***
+
+## Resource overlays
+
+> [!NOTE]
+> ***This feature is scheduled to release in Beta 4.11.0. It is currently not available in the newest release, but it's available in the source code.***
+
+Suppose you want to define a bunch of resources which are very similar to each other, for example:
+```json
+{
+    "$schema": "../../../schemas/MyResource.json",
+    "first": "This is the first parameter",
+    "second": "This is the second parameter",
+    "third": "This is the third parameter",
+    "fourth": "This is the fourth parameter",
+    "fifth": "This is the fifth parameter",
+    "custom": "This is a Gem!"
+}
+```
+and
+```json
+{
+    "$schema": "../../../schemas/MyResource.json",
+    "first": "This is the first parameter",
+    "second": "This is the second parameter",
+    "third": "This is the third parameter",
+    "fourth": "This is the fourth parameter",
+    "fifth": "This is the fifth parameter",
+    "custom": "This is a Coin!"
+}
+```
+Managing these can be tricky, especially if you have a lot of them and need to change some values in all of these files. That can prove to be a nightmare.
+
+In order to fix this problem, any resource can be extended.
+First, create a base resource to extend, for example `resources/base.json`:
+```json
+{
+    "$schema": "../../../schemas/MyResource.json",
+    "first": "This is the first parameter",
+    "second": "This is the second parameter",
+    "third": "This is the third parameter",
+    "fourth": "This is the fourth parameter",
+    "fifth": "This is the fifth parameter",
+    "custom": "This is an undefined resource!"
+}
+```
+Next, specify an `_extends` field in all of your resources, which will turn them into Resource Overlays:
+```json
+{
+    "$schema": "../../../schemas/MyResource.json",
+    "_extends": "resources/base.json",
+    "custom": "This is a Gem!"
+}
+```
+```json
+{
+    "$schema": "../../../schemas/MyResource.json",
+    "_extends": "resources/base.json",
+    "custom": "This is a Coin!"
+}
+```
+The Resource Manager will automatically combine the resources together and generate a full Class Config object which can be used by the game code as usual.
+
+All fields in Resource Overlays are optional, even if they would normally be required.
+However, the base resource must be a valid resource, which means that all required fields must be present, even if they will always end up being overwritten.
+
+Resource Overlays can only overwrite fields, and cannot alter their contents. They cannot add or remove items from arrays, nor can they add or remove fields from objects.
+
+Resource Overlays can extend other Resource Overlays, creating a dependency chain.
+
+> [!WARNING]
+> ***Resource overlays are not yet supported by schemas. The editor will display a warning when the `_extends` field is specified, and will not let you omit any required fields.***

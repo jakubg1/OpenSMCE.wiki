@@ -47,7 +47,28 @@ end
 And finally, in the generator script itself, in `doc/game/generate.py`:
 - Add the appropriate entry to one of the tables in the `docld_to_lua_value` function, in order for other classes to be able to reference your resource type.
 
-## 4. Test the result
+## 4. Add structure entry to schema
+The last step is to add a resource reference schema for this type. In `schemas/_structures`, add a file named the same as the class (but starting with a capital letter) with the following contents:
+
+(example: `schemas/_structures/Projectile.json`)
+```json
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "oneOf": [
+        {
+            "type": "string"
+        },
+        {
+            "$ref": "../projectile.json"
+        }
+    ]
+}
+```
+
+Make sure to replace `projectile.json` with the appropriate schema for your resource type.
+This allows other schemas to recognize and be able to resolve references to your resource type, regardless of whether it's a string (file path), or a resource defined inline.
+
+## 5. Test the result
 You should be able to define your custom resource now! Just remember to provide the appropriate `$schema` value. Remember to count the `../`'s, as the deeper you are in your game's directory tree, the more of these you need to add in order for Visual Studio Code to be able to accept your schema definition. When this is done flawlessly, you can be nearly sure that the resource will be loaded properly! You can always check the log file to see whether the resource has been actually loaded:
 ```
 [3.929488] [ResourceManager2] test/my_resource.json OK!

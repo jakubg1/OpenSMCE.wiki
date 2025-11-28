@@ -44,9 +44,6 @@ function utils.parseYourTypeConfigOpt(data, path, field)
 end
   ```
 
-And finally, in the generator script itself, in `doc/game/generate.py`:
-- Add the appropriate entry to one of the tables in the `docld_to_lua_value` function, in order for other classes to be able to reference your resource type.
-
 ## 4. Add structure entry to schema
 The last step is to add a resource reference schema for this type. In `schemas/_structures`, add a file named the same as the class (but starting with a capital letter) with the following contents:
 

@@ -11,7 +11,7 @@ Every JSON resource type has a structure all resources must follow. In order to 
   2. Let Visual Studio Code and its plugins exactly know the variable types, including whether they are optional or not.
   3. Provide backwards compatibility for all future versions of the engine (starting from Beta 5.0.0).
 
-Because making each of these separately would not be efficient, a DocLang format has been created, which stores the data structures in a very neat, readable and compact way. Alongside with a Python script which parses and converts that format into two aforementioned systems, this makes a semi-complete package, as there are more systems which need to be adjusted manually yadda yadda. Let's just get into it.
+Because making each of these separately would not be efficient, a DocLang format has been created, which stores the data structures in a very neat, readable and compact way. There's also a Python script which parses and converts that format into any required formats.
 
 ## 1. Define the structure
 In the `doc/game/data` directory, create a new `.docl` file containing the data structure for the new resource type. You can find more information about the file syntax [here](The-Doc-Language#doc-language-files) or browse the existing files.

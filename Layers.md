@@ -64,6 +64,8 @@ Stencils, scissors - WIP. In the meantime, you can look into `src/Renderer.lua` 
 While layers are the primary way to order the objects, you can still manipulate the drawing order within each layer by setting a **render priority**. This is a number which defaults to `0` and can be set to any other number, including negative numbers and fractions.
 The objects with a higher render priority will be rendered in front of the objects with a lower priority.
 
+Use `_Renderer:setPriority()` to change the current rendering priority.
+
 > [!tip]
 > Use this feature as a last resort option. You should still use layers whenever possible.
 
